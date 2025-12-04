@@ -1,0 +1,12 @@
+package com.demo.service;
+
+import com.demo.beans.MyUsers;
+
+public class LoginServiceImpl {
+
+	public MyUsers validateUSers(String uname, String pass) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

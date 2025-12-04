@@ -1,0 +1,30 @@
+package com.demo.test;
+
+import java.time.LocalDate;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+
+public class TestManyToMany {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		SessionFactory sf = new Configuration().configure().buildSessionFactory();
+		Session session = sf.openSession();
+		Transaction tr = session.beginTransaction();
+		Employee e1 = new Employee(1,"Pankhuri",LocalDate.of(2025, 12, 11),465667);
+		
+		
+		
+		
+		
+		tr.commit();
+		session.close();
+		sf.close();
+
+		
+	}
+
+}

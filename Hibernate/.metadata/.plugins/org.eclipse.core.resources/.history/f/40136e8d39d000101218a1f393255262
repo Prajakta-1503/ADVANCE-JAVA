@@ -1,0 +1,28 @@
+package com.demo.test;
+
+import java.time.LocalDate;
+import com.demo.beans.*;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+
+public class TestSingleTable {
+
+	public static void main(String[] args) {
+
+		SessionFactory sf = new Configuration().configure().buildSessionFactory();
+		Session session = sf.openSession();
+		Transaction tr = session.beginTransaction();
+		Product p1 = new Product(1,"abc",34,45.6,LocalDate.of(2025, 12, 12));
+		Product p2 = new Product(1,"poq",89,4534.6,LocalDate.of(2025, 11, 12));
+		Product p3 = new Product(1,"pgq",6,46.6,LocalDate.of(2025, 11, 8));
+		Product p4 = new Product(1,"pboq",46,446.6,LocalDate.of(2025, 11, 9));
+
+		tr.commit();
+		session.close();
+		sf.close();
+
+	}
+
+}

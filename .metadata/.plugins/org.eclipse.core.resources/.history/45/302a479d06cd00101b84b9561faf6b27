@@ -1,0 +1,54 @@
+package com.demo.dao;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+// Removed unused import: import javax.servlet.RequestDispatcher;
+
+import com.demo.beans.MyUser;
+
+public class LoginDaoImpl implements LoginDao {
+    static Connection conn;
+    
+    // It's generally better practice to load the connection in a try-catch block 
+    // or through a proper connection pooling mechanism, but keeping 
+    // the static block as per your original structure for now.
+    static {
+        conn = DBUtil.getMyConnection();
+    }
+    
+    @Override
+    public MyUser checkUser(String uname, String pass) {
+        // Define the PreparedStatement outside the try block so it can be closed in the finally block 
+        // or use try-with-resources. I'll use try-with-resources for best practice.
+        // Also define ResultSet here.
+        
+        // Ensure your SQL query column order matches the order you retrieve them in MyUser constructor.
+        // If MyUser constructor is MyUser(String uname, String email, String role)
+        // the selected columns should be in that order: uname, email, role.
+        String sql = "SELECT uname, email, role FROM user WHERE uname = ? AND pass = ?";
+
+        try (PreparedStatement seluser = conn.prepareStatement(sql)) {
+            seluser.setString(1, uname);
+            seluser.setString(2, pass);
+            
+            try (ResultSet rs = seluser.executeQuery()) {
+                if (rs.next()) {
+                    // The indexing in your original code was correct (1, 2, 3) 
+                    // based on the query "select uname,email,role..."
+                    // Col 1 is uname, Col 2 is email, Col 3 is role.
+                    // The issue was likely the extra tab/space before 'return u;'
+                    MyUser u = new MyUser(rs.getString(1), rs.getString(2), rs.getString(3));
+                    return u;
+                }
+            } // rs is closed automatically here
+        } catch (SQLException e) {
+            // It's better to log the error properly instead of just printing the stack trace
+            // in a production environment, but this is fine for development.
+            e.printStackTrace();
+        }
+        return null;
+    }
+}

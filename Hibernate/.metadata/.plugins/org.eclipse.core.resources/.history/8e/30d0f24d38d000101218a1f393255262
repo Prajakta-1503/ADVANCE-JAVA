@@ -1,0 +1,25 @@
+package com.demo.beans;
+
+import java.time.LocalDate;
+
+import javax.persistence.Entity;
+import javax.persistence.Table;
+
+@Entity
+@Table(name="NonPerishable")
+public class NonPerishable extends Product{
+	private int garentee;
+
+	public NonPerishable() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+
+	public NonPerishable(int pid, String pname, int qty, double price, LocalDate mfgdate,int garentee) {
+		super(pid, pname, qty, price, mfgdate);
+		this.garentee=garentee;
+		// TODO Auto-generated constructor stub
+	}
+	
+
+}

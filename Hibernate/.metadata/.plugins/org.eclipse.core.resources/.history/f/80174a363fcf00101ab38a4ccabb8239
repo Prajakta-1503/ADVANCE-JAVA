@@ -1,0 +1,21 @@
+package com.demo.beans;
+
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.OneToOne;
+import javax.persistence.Table;
+@Entity
+@Table(name="MyUser1")
+public class MyUser {
+	@Id
+	private int uid;
+	private String uname;
+	private String mob;
+	@OneToOne
+	private Address arrr;
+	public MyUser() {
+		super();
+	}
+	
+
+}

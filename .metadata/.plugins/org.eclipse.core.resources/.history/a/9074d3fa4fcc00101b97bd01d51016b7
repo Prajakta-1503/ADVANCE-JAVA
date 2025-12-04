@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+<form action="/servlet1">
+Name:<input type = "text" name ="nm" id = "nm"/><br/>
+UserName:<input type="text" name ="nm" id="nm1" />
+<button type="submit" name="btn" id="nm">SubmitData</button>
+
+</form>
+</body>
+</html>

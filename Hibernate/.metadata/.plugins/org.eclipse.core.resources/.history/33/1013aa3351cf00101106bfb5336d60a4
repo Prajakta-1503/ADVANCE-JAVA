@@ -1,0 +1,18 @@
+package com.demo.beans;
+
+import java.util.Set;
+
+import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.Id;
+import javax.persistence.OneToMany;
+@Entity
+public class Department {
+	@Id
+	private int deptid;
+	private String dname;
+	private String loc;
+	@OneToMany (fetch = FetchType.LAZY)
+	Set<Employee> eset;
+
+}

@@ -1,0 +1,21 @@
+package com.demo.test;
+import java.util.Scanner;
+import com.demo.service.*;
+public class ProductTest {
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		int choice=0;
+		ProductService pservice=new ProductServiceImpl();
+		do {
+			System.out.println("1. add new product\n2. delete product\n3. modify product");
+			System.out.println("1. add new product\n2. delete product\n3. modify product");
+			System.out.println("1. add new product\n2. delete product\n3. modify product");
+			System.out.println("1. add new product\n2. delete product\n3. modify product");
+			System.out.println("1. add new product\n2. delete product\n3. modify product");
+			
+		}while(choice!=8);
+	}
+	
+	
+
+}

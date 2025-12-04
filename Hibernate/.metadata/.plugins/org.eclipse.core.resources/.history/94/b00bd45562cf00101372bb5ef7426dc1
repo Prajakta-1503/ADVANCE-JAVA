@@ -1,0 +1,44 @@
+package com.demo.test;
+import com.demo.beans.*;
+
+import java.time.LocalDate;
+import java.util.Set;
+import java.util.HashSet;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+
+public class TestOneToMany {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+		SessionFactory sf = new Configuration().configure().buildSessionFactory();
+		Session session = sf.openSession();
+		Transaction tr = session.beginTransaction();
+		Department d1 = new Department(1,"Hr","Pune");
+		Department d2 = new Department(2,"Manager","Mumbai");
+		
+		Employee e1= new Employee(12,"Abhii",LocalDate.of(12, 03, 2003),3444,d1);
+		Employee e2= new Employee(13,"Shantanu",LocalDate.of(10, 03, 2025),9444,d1);
+		Employee e3= new Employee(14,"Sakshi",LocalDate.of(10, 03, 2025),45444,d1);
+		Employee e4= new Employee(15,"Matsyagandha",LocalDate.of(13, 03, 2021),34444,d1);
+		
+		Set<Employee> eset1=new HashSet<>();
+		eset1.add(e1);
+		eset1.add(e2);
+		
+		Set<Employee> eset2 = new HashSet<>();
+		eset2.add(e4);
+		eset2.add(e4);
+		
+		d1.setDeptid(0);
+		
+		tr.commit();
+		session.close();
+		sf.close();
+
+	}
+
+}

@@ -1,0 +1,15 @@
+package com.demo.beans;
+
+import java.time.LocalDate;
+import java.util.Set;
+
+import javax.persistence.ManyToMany;
+
+public class Project {
+	private int pid;
+	private String pname;
+	private LocalDate startdate;
+	@ManyToMany(mappedBy="pset")
+	Set<Employee> eset;
+
+}

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Rename resource &apos;TablePerClass&apos; to &apos;InheritanceTablePerClass&apos;" description="Rename resource &apos;TablePerClass&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="/TablePerClass" name="InheritanceTablePerClass" stamp="1764759327554" updateReferences="true"/>&#x0A;<refactoring comment="Rename resource &apos;Assignment2&apos; to &apos;Assignment(OneToOne)&apos;" description="Rename resource &apos;Assignment2&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="/Assignment2" name="Assignment(OneToOne)" stamp="1764854989680" updateReferences="true"/>
+</session>

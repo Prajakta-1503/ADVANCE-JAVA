@@ -1,0 +1,60 @@
+package com.demo.beans;
+
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.OneToOne;
+import javax.persistence.Table;
+@Entity
+@Table(name="MyUser1")
+public class MyUser {
+	@Id
+	private int uid;
+	private String uname;
+	private int mob;
+	
+	@OneToOne
+	private Address arrr;
+	public MyUser() {
+		super();
+	}
+	public MyUser(int uid, String uname, int mob, Address arrr) {
+		super();
+		this.uid = uid;
+		this.uname = uname;
+		this.mob = mob;
+		this.arrr = arrr;
+	}
+	public int getUid() {
+		return uid;
+	}
+	public void setUid(int uid) {
+		this.uid = uid;
+	}
+	public String getUname() {
+		return uname;
+	}
+	public void setUname(String uname) {
+		this.uname = uname;
+	}
+	public int getMob() {
+		return mob;
+	}
+	public void setMob(int mob) {
+		this.mob = mob;
+	}
+	public Address getArrr() {
+		return arrr;
+	}
+	public void setArrr(Address arrr) {
+		this.arrr = arrr;
+	}
+	@Override
+	public String toString() {
+		return "MyUser [uid=" + uid + ", uname=" + uname + ", mob=" + mob + ", arrr=" + arrr + "]";
+	}
+	
+	
+	
+	
+
+}

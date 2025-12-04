@@ -1,0 +1,56 @@
+package com.demo.dao;
+
+// ... imports ...
+
+public class ProductDaoImpl implements ProductDao{
+	// **REMOVED** static Connection conn;
+	// **REMOVED** static block
+	
+	@Override
+	public List<Integer> findAllCategory() {
+		// Try-with-resources: conn, PreparedStatement, and ResultSet will close automatically
+		try (Connection conn = DBUtil.getMyConnection();
+             PreparedStatement getcat = conn.prepareStatement("select distinct cid from product1 ");
+		     ResultSet rs = getcat.executeQuery()) {
+            
+            List<Integer> clist = new ArrayList<>();
+            while(rs.next())
+            {
+            	clist.add(rs.getInt(1));
+            }
+            return clist;
+            
+		} catch (SQLException e) {
+			// Now this catch block handles the connection failure error as well
+			System.err.println("Error fetching all categories:");
+			e.printStackTrace();
+		}
+		return null;
+	}
+    
+	@Override
+	public List<Product> findByCategory(int cid) {
+        // Try-with-resources for the second method
+		try (Connection conn = DBUtil.getMyConnection();
+             PreparedStatement getprod = conn.prepareStatement("select * from product1 where cid=? ")) {
+            
+	        getprod.setInt(1, cid);
+	        
+            try (ResultSet rs = getprod.executeQuery()) {
+                List<Product> plist = new ArrayList<>();
+                while (rs.next())
+                {
+                    // Check column indices (1 to 6) match your Product constructor
+                    plist.add(new Product(rs.getInt(1),rs.getString(2),rs.getInt(3),rs.getDouble(4),rs.getDate(5).toLocalDate(),rs.getInt(6)));
+                }
+                return plist;
+            }
+            
+		} catch (SQLException e) {
+			System.err.println("Error fetching products by category:");
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+}

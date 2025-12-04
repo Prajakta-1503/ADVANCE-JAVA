@@ -1,0 +1,12 @@
+package com.demo.test;
+
+public class TestMyUser {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		sessionFactory sf = new configuration().configure().buidlSessionFactory();
+
+	}
+
+	
+}

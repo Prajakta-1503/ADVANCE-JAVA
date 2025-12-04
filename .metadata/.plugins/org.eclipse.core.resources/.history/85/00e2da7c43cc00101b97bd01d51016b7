@@ -1,0 +1,11 @@
+package com.demo.servlets;
+
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+@WebServlet("/servlet1")
+public class MyServlet1 extends HttpServlet {
+	private stat
+	
+	
+
+}

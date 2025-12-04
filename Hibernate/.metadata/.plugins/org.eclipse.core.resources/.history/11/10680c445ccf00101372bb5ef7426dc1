@@ -1,0 +1,21 @@
+package com.demo.beans;
+
+import java.time.LocalDate;
+
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.ManyToOne;
+import javax.persistence.Table;
+
+@Entity
+@Table(name="Emp2")
+public class Employee {
+	@Id
+	private int eid;
+	private String ename;
+	private LocalDate hiredate;
+	private double sal;
+	@ManyToOne
+	private Department dept;
+
+}

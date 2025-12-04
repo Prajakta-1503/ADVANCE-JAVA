@@ -1,0 +1,23 @@
+package com.demo.beans;
+
+import java.time.LocalDate;
+
+import javax.persistence.Entity;
+@Entity
+@Table(name="Perishable")
+public class PerishableProduct extends Product{
+	private LocalDate expdate;
+
+	public PerishableProduct() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+
+	public PerishableProduct(int pid, String pname, int qty, double price, LocalDate mfgdate,LocalDate expdate) {
+		super(pid, pname, qty, price, mfgdate);
+		this.expdate = expdate;
+		// TODO Auto-generated constructor stub
+	}
+	
+
+}

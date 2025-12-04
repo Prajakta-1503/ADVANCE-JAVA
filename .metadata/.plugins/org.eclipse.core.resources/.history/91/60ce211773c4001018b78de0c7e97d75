@@ -1,0 +1,12 @@
+package com.demo.test;
+import java.util.Scanner;
+import com.demo.service.*;
+
+import com.demo.service.ProductService;
+
+public class ProductTest {
+	Scanner sc = new Scanner(System.in);
+	ProductService pservice = new ProductServiceImpl();
+	int choice =0;
+
+}

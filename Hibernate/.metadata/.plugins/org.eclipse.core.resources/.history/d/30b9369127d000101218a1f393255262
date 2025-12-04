@@ -1,0 +1,41 @@
+package com.demo.test;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+
+import com.demo.beans.Department;
+import com.demo.beans.Employee;
+
+public class TestGetData {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		SessionFactory sf = new Configuration().configure().buildSessionFactory();
+		Session session=sf.getCurrentSession();
+		Transaction tr = session.beginTransaction();
+		System.out.println("Before Get");
+		Department d = session.get(Department.class, 1);
+		System.out.println("After Get");
+		System.out.println("--------------------------------");
+		
+		System.out.println(d);
+		System.out.println("Before get emp");
+		Employee e = session.get(Employee.class, 12);
+		System.out.println("After Get");
+		System.out.println(e);
+		System.out.println("--------------");
+		//System.out.println(e.getDept(),getDname());
+		tr.commit();
+		session.close();
+		sf.close();
+
+	}
+
+}
+
+/* with lazy Department [deptid=1, dname=Hr, loc=Pune, eset=[Employee [eid=13, ename=Shantanu, hiredate=2024-10-03, sal=9444.0 ], Employee [eid=12, ename=Abhii, hiredate=2023-05-12, sal=3444.0 ]]]
+Before get emp
+After Get
+Employee [eid=12, ename=Abhii, hiredate=2023-05-12, sal=3444.0 ]*/
